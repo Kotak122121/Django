@@ -1,0 +1,17 @@
+{% extends 'staff/base.html' %}
+
+{% block title %}Удалить сотрудника - Staff{% endblock %}
+{% block header %}Удалить сотрудника{% endblock %}
+
+{% block content %}
+<div style="text-align: center;">
+    <p>Вы уверены, что хотите удалить сотрудника "{{ employee.full_name }}"?</p>
+    
+    <form method="post" style="display: inline;">
+        {% csrf_token %}
+        <button type="submit" class="btn" style="background-color: #f44336;">Удалить</button>
+    </form>
+    
+    <a href="{% url 'staff_list' %}" class="btn" style="background-color: #6c757d; margin-left: 10px;">Отмена</a>
+</div>
+{% endblock %}

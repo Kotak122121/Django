@@ -1,0 +1,38 @@
+{% extends 'staff/base.html' %}
+
+{% block title %}Редактировать сотрудника - Staff{% endblock %}
+{% block header %}Редактировать сотрудника{% endblock %}
+
+{% block content %}
+<form method="post">
+    {% csrf_token %}
+    
+    <div class="form-group">
+        {{ form.employee_id.label_tag }}
+        {{ form.employee_id }}
+    </div>
+    
+    <div class="form-group">
+        {{ form.full_name.label_tag }}
+        {{ form.full_name }}
+    </div>
+    
+    <div class="form-group">
+        {{ form.email.label_tag }}
+        {{ form.email }}
+    </div>
+    
+    <div class="form-group">
+        {{ form.phone.label_tag }}
+        {{ form.phone }}
+    </div>
+    
+    <div class="form-group">
+        {{ form.position.label_tag }}
+        {{ form.position }}
+    </div>
+    
+    <button type="submit" class="btn">СОХРАНИТЬ</button>
+    <a href="{% url 'staff_list' %}" class="btn" style="background-color: #6c757d; margin-left: 10px;">Отмена</a>
+</form>
+{% endblock %}
